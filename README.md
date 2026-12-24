@@ -1,0 +1,48 @@
+# Discord event times for a sketch club
+
+2 pm in Los Angeles on January 16, 2027 is already January 17 in Tokyo. I’m Ariel from CopySprig. I built Sketch Invite so a host can share one invitation across time zones.
+
+## Use the form
+
+[Open Sketch Invite](https://ariel-hi.github.io/sketch-invite/) or save [index.html](index.html) and open it offline. Choose English, Spanish or Brazilian Portuguese, set the time on your device’s local clock and edit the title and reminder. Check the displayed time zone before copying. Nothing is sent to Discord. The form keeps your inputs in the page and makes no network requests while you edit.
+
+If a clock change repeats an hour, the form takes the earlier instant. To choose the later one, use the command below with the later offset. The form rejects a skipped hour.
+
+**Español** · Elige Español, indica la hora local y copia la invitación. Discord adapta el horario a cada persona.
+
+**Português** · Escolha Português (Brasil), informe o horário local e copie o convite. O Discord mostra o horário de cada pessoa no fuso dela.
+
+## Use the command line
+
+Save `invite.mjs` and run it with Node.js 22 or newer. The script prints text locally. It needs no packages, bot token or network connection.
+
+```sh
+node invite.mjs 2027-01-16T14:00-08:00 en
+```
+
+Copy the five output lines into a regular Discord message and preview before sending. Leave out the code fences.
+
+```text
+✧ Sketch club ✧
+─ ⋆ ✦ ⋆ ─
+<t:1800136800:F> · <t:1800136800:R>
+✦ Bring a pencil
+⋆ ˚ ✧ ˚ ⋆
+```
+
+Discord shows the first tag as a full local date and time and the second as a relative time. Both use the same instant in Unix **seconds**. The host chooses the event date and its UTC offset. Check the offset for that date, especially across daylight saving changes. For a weekly club, generate the next date separately.
+
+## Same instant, different invitation
+
+Use the last argument to change the wording. Discord handles the reader’s time display independently of that choice.
+
+```sh
+node invite.mjs 2027-01-16T22:00Z es
+node invite.mjs 2027-01-16T19:00-03:00 pt
+```
+
+For another event, edit the title and reminder in the script. Keep mentions out unless you intend to notify people. To change the decoration in a browser, open the matching example in [English](https://copysprig.com/dividers/#example-sketch), [español](https://copysprig.com/es/separadores-de-texto/#example-sketch) or [português](https://copysprig.com/pt/divisores-de-texto/#example-sketch). Keep the timestamp line intact when you combine them.
+
+[Discord timestamp reference](https://docs.discord.com/developers/reference#message-formatting)
+
+I used AI assistance to write and test this example. The output was checked locally without sending a Discord message.

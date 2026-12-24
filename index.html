@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sketch Invite | CopySprig</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f5eb;color:#123e36;font:17px/1.45 system-ui,sans-serif}
+main{width:min(94%,680px);margin:4vh auto;padding:clamp(12px,4vw,34px)}
+small{font-weight:700;letter-spacing:.1em;color:#39645a}h1{font:600 clamp(32px,7vw,54px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:.45em 0}
+label{display:block;font-weight:600;margin-top:14px}input,select,textarea,button{border:1px solid #82988a;font:inherit;color:inherit;padding:11px;border-radius:10px;background:#fffef8;width:100%;min-width:0}
+textarea{background:#162e30;color:#fffceb;line-height:1.5;padding:16px;resize:vertical}button{background:#186246;color:white;font-weight:700;cursor:pointer;border:none;margin:6px 0}button:disabled{opacity:.6}a{color:#135943}footer{margin-top:18px}#zone{font-size:15px;overflow-wrap:anywhere}#status{display:block;min-height:1.6em}
+@media(max-width:400px){textarea{font-size:15px;padding:10px}input{max-width:100%;appearance:none}}
+</style>
+<main>
+<small>COPYSPRIG　✧　DISCORD</small>
+<h1>Sketch Invite</h1>
+<select aria-label="Language" id="lang"><option value="en">English</option><option value="es">Español</option><option value="pt">Português (Brasil)</option></select>
+<p id="intro"></p>
+<label for="when"></label><input id="when" type="datetime-local" required>
+<p id="zone"></p>
+<label for="title"></label><input id="title" maxlength="80">
+<label for="note"></label><input id="note" maxlength="180">
+<label for="out"></label><textarea id="out" readonly rows="6" dir="auto"></textarea>
+<button id="copy" disabled></button><output id="status" role="status"></output>
+<footer><a id="more" href="https://copysprig.com/dividers/#example-sketch"></a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const words={
+ en:['Choose a time in your device’s time zone. Paste the result into Discord to show each guest their local time and a countdown.','Local start','Event','Reminder','Discord message','Sketch club','Bring a pencil','Copy invitation','Copied','Select the message and copy it manually.','Try more dividers on CopySprig','dividers','Choose a valid local time.','Use one line per field and leave out @ mentions.'],
+ es:['Elige la hora en la zona horaria de tu dispositivo. Pega el mensaje en Discord para que cada invitado vea su hora local y cuánto falta.','Inicio en tu zona horaria','Evento','Recordatorio','Mensaje para Discord','Club de dibujo','Trae un lápiz','Copiar invitación','Mensaje copiado','Selecciona el mensaje y cópialo manualmente.','Prueba más separadores en CopySprig','es/separadores-de-texto','Elige una hora local válida.','Usa una línea por campo y evita las menciones con @.'],
+ pt:['Escolha o horário no fuso do seu dispositivo. Cole a mensagem no Discord para que cada pessoa veja o horário local e quanto tempo falta.','Início no seu fuso','Evento','Lembrete','Mensagem para o Discord','Clube de desenho','Traga um lápis','Copiar convite','Mensagem copiada','Selecione a mensagem e copie manualmente.','Teste mais divisores no CopySprig','pt/divisores-de-texto','Escolha um horário local válido.','Use uma linha por campo e evite menções com @.']
+};
+let w;
+function change(){
+ const lang=$('lang').value,old=w;w=words[lang];document.documentElement.lang=lang==='pt'?'pt-BR':lang;
+ document.querySelectorAll('label').forEach((el,i)=>el.textContent=w[i+1]);
+ for(const [id,i] of [['title',5],['note',6]])if(!old||$(id).value===old[i])$(id).value=w[i];
+ $('intro').textContent=w[0];$('copy').textContent=w[7];$('more').textContent=w[10];$('more').href='https://copysprig.com/'+w[11]+'/#example-sketch'; render();
+}
+function render(){
+ const v=$('when').value,d=new Date(v),t=d.getTime()/1000;
+ const a=$('title').value.trim(),b=$('note').value.trim();
+ $('status').textContent='';$('out').value='';$('copy').disabled=true;
+ $('zone').textContent=Intl.DateTimeFormat().resolvedOptions().timeZone;
+ if(!v)return;
+ if(!$('when').validity.valid||!Number.isSafeInteger(t)||t<0||new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,16)!==v){$('status').textContent=w[12];return}
+ $('zone').textContent+=' · '+d.toLocaleString(document.documentElement.lang,{dateStyle:'medium',timeStyle:'long'});
+ if(!a||!b||/@|[\r\n]/.test(a+b)){$('status').textContent=w[13];return}
+ $('out').value=['✧ '+a+' ✧','─ ⋆ ✦ ⋆ ─','<t:'+t+':F> · <t:'+t+':R>','✦ '+b,'⋆ ˚ ✧ ˚ ⋆'].join('\n');$('copy').disabled=false;
+}
+$('lang').onchange=change;document.querySelectorAll('input').forEach(el=>el.oninput=render);
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('out').value);$('status').textContent=w[8]}catch{$('out').select();$('status').textContent=w[9]}};
+change();
+</script></html>
