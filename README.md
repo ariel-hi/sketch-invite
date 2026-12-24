@@ -4,7 +4,7 @@
 
 ## Use the form
 
-[Open Sketch Invite](https://ariel-hi.github.io/sketch-invite/) or save [index.html](index.html) and open it offline. Choose English, Spanish or Brazilian Portuguese, set the time on your device’s local clock and edit the title and reminder. Check the displayed time zone before copying. Nothing is sent to Discord. The form keeps your inputs in the page and makes no network requests while you edit.
+[Open Sketch Invite](https://ariel-hi.github.io/sketch-invite/) or [download the standalone HTML file](https://github.com/ariel-hi/sketch-invite/releases/download/v1.0.0/sketch-invite.html) and open it offline. Choose English, Spanish or Brazilian Portuguese, set the time on your device’s local clock and edit the title and reminder. Check the displayed time zone before copying. Nothing is sent to Discord. The form keeps your inputs in the page and makes no network requests while you edit.
 
 If a clock change repeats an hour, the form takes the earlier instant. To choose the later one, use the command below with the later offset. The form rejects a skipped hour.
 
