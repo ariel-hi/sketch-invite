@@ -8,16 +8,29 @@ small{font-weight:700;letter-spacing:.1em;color:#39645a}h1{font:600 clamp(32px,7
 label{display:block;font-weight:600;margin-top:14px}input,select,textarea,button{border:1px solid #82988a;font:inherit;color:inherit;padding:11px;border-radius:10px;background:#fffef8;width:100%;min-width:0}
 textarea{background:#162e30;color:#fffceb;line-height:1.5;padding:16px;resize:vertical}button{background:#186246;color:white;font-weight:700;cursor:pointer;border:none;margin:6px 0}button:disabled{opacity:.6}a{color:#135943}footer{margin-top:18px}#zone{font-size:15px;overflow-wrap:anywhere}#status{display:block;min-height:1.6em}
 @media(max-width:400px){textarea{font-size:15px;padding:10px}input{max-width:100%;appearance:none}}
+[hidden]{display:none!important}
+#switch{display:inline-block;margin-top:8px;padding:8px 0;font-weight:650}
+#example{background:none;border:1px solid #82988a;color:#135943;width:auto;padding:7px 12px;font-size:15px}
+#zone{padding-left:12px;border-left:3px solid #b68a37}
+:focus-visible{outline:3px solid #175bca;outline-offset:3px}
 </style>
 <main>
 <small>COPYSPRIG　✧　DISCORD</small>
 <h1>Sketch Invite</h1>
 <select aria-label="Language" id="lang"><option value="en">English</option><option value="es">Español</option><option value="pt">Português (Brasil)</option></select>
+<a id="switch" href="#team"></a>
 <p id="intro"></p>
 <label for="when"></label><input id="when" type="datetime-local" required>
-<p id="zone"></p>
+<section id="slot" hidden>
+<button type="button" id="example"></button>
+<label for="minutes"></label>
+<input id="minutes" type="number" value="120" required min="1" max="1440" step="1">
+</section>
+<p id="zone" aria-live="polite"></p>
+<div id="details">
 <label for="title"></label><input id="title" maxlength="80">
 <label for="note"></label><input id="note" maxlength="180">
+</div>
 <label for="out"></label><textarea id="out" readonly rows="6" dir="auto"></textarea>
 <button id="copy" disabled></button><output id="status" role="status"></output>
 <footer><a id="more" href="https://copysprig.com/dividers/#example-sketch"></a></footer>
@@ -29,25 +42,82 @@ const words={
  es:['Elige la hora en la zona horaria de tu dispositivo. Pega el mensaje en Discord para que cada invitado vea su hora local y cuánto falta.','Inicio en tu zona horaria','Evento','Recordatorio','Mensaje para Discord','Club de dibujo','Trae un lápiz','Copiar invitación','Mensaje copiado','Selecciona el mensaje y cópialo manualmente.','Prueba más separadores en CopySprig','es/separadores-de-texto','Elige una hora local válida.','Usa una línea por campo y evita las menciones con @.'],
  pt:['Escolha o horário no fuso do seu dispositivo. Cole a mensagem no Discord para que cada pessoa veja o horário local e quanto tempo falta.','Início no seu fuso','Evento','Lembrete','Mensagem para o Discord','Clube de desenho','Traga um lápis','Copiar convite','Mensagem copiada','Selecione a mensagem e copie manualmente.','Teste mais divisores no CopySprig','pt/divisores-de-texto','Escolha um horário local válido.','Use uma linha por campo e evite menções com @.']
 };
-let w;
+const teamWords={
+ en:{
+  show:'Share my availability', back:'Make an event invitation', heading:'When can I join?',
+  intro:'Pick one start time on your clock and how many minutes you have. Paste the line in Discord so teammates see both dates and times on their clocks.',
+  duration:'Minutes available', invalid:'Enter 1 to 1,440 whole minutes.', example:'Try next Saturday at 2 pm',
+  line:(a,b)=>"I'm available from "+a+' to '+b+'.',copy:'Copy availability',
+  more:'Format a Discord message on CopySprig',path:'discord-fonts/#discord-message-helper'
+ },
+ es:{
+  show:'Compartir mi disponibilidad', back:'Crear una invitación', heading:'¿Cuándo puedo participar?',
+  intro:'Elige la hora de inicio en tu zona horaria y cuántos minutos tienes. Pega la frase en Discord para que el equipo vea el inicio y el final en su hora local.',
+  duration:'Minutos disponibles', invalid:'Escribe un número entero entre 1 y 1440.', example:'Probar el próximo sábado a las 14:00',
+  line:(a,b)=>'Tengo tiempo desde '+a+' hasta '+b+'.',copy:'Copiar disponibilidad',
+  more:'Crear un encabezado para Discord en CopySprig',path:'es/separadores-de-texto/#example-sketch'
+ },
+ pt:{
+  show:'Compartilhar minha disponibilidade', back:'Criar um convite', heading:'Quando posso participar?',
+  intro:'Escolha a hora de início no seu fuso e quantos minutos você tem. Cole a frase no Discord para a equipe ver o início e o fim no horário local de cada pessoa.',
+  duration:'Minutos disponíveis', invalid:'Digite um número inteiro entre 1 e 1440.', example:'Testar o próximo sábado às 14h',
+  line:(a,b)=>'Tenho tempo de '+a+' até '+b+'.',copy:'Copiar disponibilidade',
+  more:'Criar um título para o Discord no CopySprig',path:'pt/divisores-de-texto/#example-sketch'
+ }
+};
+let w,labels,team;
 function change(){
  const lang=$('lang').value,old=w;w=words[lang];document.documentElement.lang=lang==='pt'?'pt-BR':lang;
- document.querySelectorAll('label').forEach((el,i)=>el.textContent=w[i+1]);
+ team=location.hash==='#team';labels=teamWords[lang];
+ document.querySelector('h1').textContent=team?labels.heading:'Sketch Invite';
+ $('switch').textContent=team?labels.back:labels.show;
+ $('switch').href=team?'#invite':'#team';
+ $('details').hidden=team;$('slot').hidden=!team;
+ for(const [id,i] of [['when',1],['title',2],['note',3],['out',4]])
+  document.querySelector('label[for="'+id+'"]').textContent=w[i];
+ document.querySelector('label[for="minutes"]').textContent=labels.duration;
+ $('example').textContent=labels.example;
  for(const [id,i] of [['title',5],['note',6]])if(!old||$(id).value===old[i])$(id).value=w[i];
- $('intro').textContent=w[0];$('copy').textContent=w[7];$('more').textContent=w[10];$('more').href='https://copysprig.com/'+w[11]+'/#example-sketch'; render();
+ $('intro').textContent=team?labels.intro:w[0];
+ $('copy').textContent=team?labels.copy:w[7];
+ $('more').textContent=team?labels.more:w[10];
+ $('more').href='https://copysprig.com/'+(team?labels.path:w[11]+'/#example-sketch');
+ render();
 }
+function localMinute(d){return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,16)}
 function render(){
  const v=$('when').value,d=new Date(v),t=d.getTime()/1000;
  const a=$('title').value.trim(),b=$('note').value.trim();
  $('status').textContent='';$('out').value='';$('copy').disabled=true;
  $('zone').textContent=Intl.DateTimeFormat().resolvedOptions().timeZone;
+ $('example').hidden=!!v;
  if(!v)return;
- if(!$('when').validity.valid||!Number.isSafeInteger(t)||t<0||new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,16)!==v){$('status').textContent=w[12];return}
- $('zone').textContent+=' · '+d.toLocaleString(document.documentElement.lang,{dateStyle:'medium',timeStyle:'long'});
+ if(!$('when').validity.valid||!Number.isSafeInteger(t)||t<0||localMinute(d)!==v){$('status').textContent=w[12];return}
+ const show=date=>date.toLocaleString(document.documentElement.lang,{dateStyle:'medium',timeStyle:'long'});
+ $('zone').textContent+=' · '+show(d);
+ if(team){
+  const m=Number($('minutes').value);
+  if(!$('minutes').validity.valid||!Number.isInteger(m)||m<1||m>1440){$('status').textContent=labels.invalid;return}
+  const end=t+60*m;
+  $('zone').textContent+=' → '+show(new Date(1000*end));
+  $('out').value=labels.line('<t:'+t+':F>','<t:'+end+':F>');
+  $('copy').disabled=false;
+  return;
+ }
  if(!a||!b||/@|[\r\n]/.test(a+b)){$('status').textContent=w[13];return}
  $('out').value=['✧ '+a+' ✧','─ ⋆ ✦ ⋆ ─','<t:'+t+':F> · <t:'+t+':R>','✦ '+b,'⋆ ˚ ✧ ˚ ⋆'].join('\n');$('copy').disabled=false;
 }
+window.addEventListener('hashchange',change);
+$('example').onclick=()=>{
+ const d=new Date();d.setDate(d.getDate()+(6-d.getDay()||7));d.setHours(14,0,0,0);
+ $('when').value=localMinute(d);render();$('when').focus();
+};
 $('lang').onchange=change;document.querySelectorAll('input').forEach(el=>el.oninput=render);
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('out').value);$('status').textContent=w[8]}catch{$('out').select();$('status').textContent=w[9]}};
+$('copy').onclick=async()=>{
+ const text=$('out').value;
+ if(!text||$('copy').disabled)return;
+ try{await navigator.clipboard.writeText(text);if(text===$('out').value)$('status').textContent=w[8]}
+ catch{if(text===$('out').value){$('out').select();$('status').textContent=w[9]}}
+};
 change();
 </script></html>

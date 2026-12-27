@@ -12,6 +12,18 @@ If a clock change repeats an hour, the form takes the earlier instant. To choose
 
 **Português** · Escolha Português (Brasil), informe o horário local e copie o convite. O Discord mostra o horário de cada pessoa no fuso dela.
 
+## Find a time to work together
+
+Saturday afternoon for one teammate can be Sunday morning for another. [Share one time slot on Discord](https://ariel-hi.github.io/sketch-invite/#team) from the web version. Choose a local start and the number of minutes you have. Use the time zone shown to check both ends. If you change your mind, your original event title and reminder stay in the tab. The original v1.0.0 download above makes event invitations only.
+
+For example, I can offer two hours from 2 pm on Saturday, January 16, 2027 in Los Angeles. In Tokyo that is 7 to 9 am on Sunday, January 17. On Discord I can paste this line without the code fence.
+
+```text
+I'm available from <t:1800136800:F> to <t:1800144000:F>.
+```
+
+Keep your usual time zone and availability in a team post. This is one specific slot. Discord converts both ends to each reader’s time. For a forum without Discord time tags, write out both dates with the UTC offset instead. Duration uses elapsed minutes even when a clock changes.
+
 ## Use the command line
 
 Save `invite.mjs` and run it with Node.js 22 or newer. The script prints text locally. It needs no packages, bot token or network connection.
