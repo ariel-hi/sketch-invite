@@ -10,15 +10,17 @@
 
 ### Why does the copied text have numbers?
 
-The preview shows a readable date and time. Switch from your time zone to Tokyo to check whether guests will see a different day. This changes only the preview. Discord chooses each reader’s local time and wording. The relative time here is approximate.
+The preview shows a readable date and time. Switch from your time zone to Tokyo to check whether guests will see a different day. Choose **Show both messages** to compare what gets copied.
 
-**Copy invitation** keeps both Discord tags. One gives the full date and the other shows how far away it is. Paste into a regular Discord message without backticks or backslashes. Choose **Show text for Discord** to see what gets copied.
+**Copy for Discord** keeps both Discord tags. One gives the full date and the other shows how far away it is. Paste into a regular Discord message without backticks or backslashes. Discord chooses each reader’s local time and wording. The preview countdown is approximate.
+
+**Copy as plain text** writes out the date and time in the preview time zone. Everyone sees the same time, even in email, group chats and calendar notes. I left the countdown out of this version so it stays accurate when someone opens the message later.
 
 If a clock change repeats an hour, the form takes the earlier instant. To choose the later one, use the command below with the later offset. The form rejects a skipped hour.
 
-**Español** · Elige Español, indica la hora local y copia la invitación. Discord adapta el horario a cada persona.
+**Español** · Usa **Copiar para Discord** para que cada persona vea su hora local. Para un correo, elige la zona horaria de la vista previa y pulsa **Copiar como texto**.
 
-**Português** · Escolha Português (Brasil), informe o horário local e copie o convite. O Discord mostra o horário de cada pessoa no fuso dela.
+**Português** · Use **Copiar para o Discord** para mostrar o horário local de cada pessoa. Para enviar por e-mail, escolha o fuso da prévia e toque em **Copiar como texto**.
 
 ## Find a time to work together
 
@@ -30,7 +32,7 @@ For example, I can offer two hours from 2 pm on Saturday, January 16, 2027 in Lo
 I'm available from <t:1800136800:F> to <t:1800144000:F>.
 ```
 
-Keep your usual time zone and availability in a team post. This is one specific slot. Discord converts both ends to each reader’s time. For a forum without Discord time tags, write out both dates with the UTC offset instead. Duration uses elapsed minutes even when a clock changes.
+Keep your usual time zone and availability in a team post. This is one specific slot. Discord converts both ends to each reader’s time. For a forum, **Copy as plain text** includes both dates and their offsets. Duration uses elapsed minutes even when a clock changes.
 
 ## Use the command line
 

@@ -31,6 +31,11 @@ select,button,summary{cursor:pointer}
 header select{width:auto;padding:9px}
 button{background:#176047;color:white;font-weight:700;border:none}
 button:disabled{background:#56746b;cursor:default}
+.actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));gap:9px}
+#plain{background:#fffef9;color:#12583e;border:1px solid #588074}
+#plain:disabled{color:#546961;background:transparent}
+.actions button:enabled:hover{box-shadow:0 0 0 2px #176047}
+#out{margin-bottom:12px}
 a,summary{color:#12583e;text-underline-offset:4px;font-weight:600}
 a:hover,summary:hover{color:#774712}
 #switch,summary{display:inline-flex;align-items:center;min-height:44px}
@@ -109,11 +114,15 @@ footer{padding:20px 0}
 <div id="teamLine"></div>
 </div>
 <p id="help"></p>
+<div class="actions">
 <button id="copy" aria-describedby="help" disabled></button>
+<button id="plain" aria-describedby="help" disabled></button>
+</div>
 <output id="status" role="status"></output>
 <details id="raw" hidden>
 <summary id="toggle"></summary>
 <label for="out"></label><textarea id="out" readonly rows="6" dir="auto"></textarea>
+<label for="readable" id="plainLabel"></label><textarea id="readable" readonly rows="6" dir="auto"></textarea>
 </details>
 </div>
 </div>
@@ -123,39 +132,44 @@ footer{padding:20px 0}
 <script>
 const $=id=>document.getElementById(id);
 const words={
- en:['Choose a time in your device’s time zone. Paste the result into Discord to show each guest their local time and a countdown.','Local start','Event','Reminder','Discord message','Sketch club','Bring a pencil','Copy invitation','Copied','Select the message and copy it manually.','Try more dividers on CopySprig','dividers','Choose a valid local time.','Use one line per field and leave out @ mentions.'],
- es:['Elige la hora en la zona horaria de tu dispositivo. Pega el mensaje en Discord para que cada invitado vea su hora local y cuánto falta.','Inicio en tu zona horaria','Evento','Recordatorio','Mensaje para Discord','Club de dibujo','Trae un lápiz','Copiar invitación','Mensaje copiado','Selecciona el mensaje y cópialo manualmente.','Prueba más separadores en CopySprig','es/separadores-de-texto','Elige una hora local válida.','Usa una línea por campo y evita las menciones con @.'],
- pt:['Escolha o horário no fuso do seu dispositivo. Cole a mensagem no Discord para que cada pessoa veja o horário local e quanto tempo falta.','Início no seu fuso','Evento','Lembrete','Mensagem para o Discord','Clube de desenho','Traga um lápis','Copiar convite','Mensagem copiada','Selecione a mensagem e copie manualmente.','Teste mais divisores no CopySprig','pt/divisores-de-texto','Escolha um horário local válido.','Use uma linha por campo e evite menções com @.']
+ en:["Choose a time in your device’s time zone. Paste the result into Discord to show each guest their local time and a countdown.", "Local start", "Event", "Reminder", "Discord message", "Sketch club", "Bring a pencil", "Select the message and copy it manually.", "Try more dividers on CopySprig", "dividers", "Choose a valid local time.", "Use one line per field and leave out @ mentions."],
+ es:["Elige la hora en la zona horaria de tu dispositivo. Pega el mensaje en Discord para que cada invitado vea su hora local y cuánto falta.", "Inicio en tu zona horaria", "Evento", "Recordatorio", "Mensaje para Discord", "Club de dibujo", "Trae un lápiz", "Selecciona el mensaje y cópialo manualmente.", "Prueba más separadores en CopySprig", "es/separadores-de-texto", "Elige una hora local válida.", "Usa una línea por campo y evita las menciones con @."],
+ pt:["Escolha o horário no fuso do seu dispositivo. Cole a mensagem no Discord para que cada pessoa veja o horário local e quanto tempo falta.", "Início no seu fuso", "Evento", "Lembrete", "Mensagem para o Discord", "Clube de desenho", "Traga um lápis", "Selecione a mensagem e copie manualmente.", "Teste mais divisores no CopySprig", "pt/divisores-de-texto", "Escolha um horário local válido.", "Use uma linha por campo e evite menções com @."]
 };
 const teamWords={
  en:{
   show:'Share my availability', back:'Make an event invitation', heading:'When can I join?',
   intro:'Pick one start time on your clock and how many minutes you have. Paste the line in Discord so teammates see both dates and times on their clocks.',
   duration:'Minutes available', invalid:'Enter 1 to 1,440 whole minutes.', example:'Try next Saturday at 2 pm',
-  line:(a,b)=>"I'm available from "+a+' to '+b+'.',copy:'Copy availability',
+  line:(a,b)=>"I'm available from "+a+' to '+b+'.',
   more:'Format a Discord message on CopySprig',path:'discord-fonts/#discord-message-helper'
  },
  es:{
   show:'Compartir mi disponibilidad', back:'Crear una invitación', heading:'¿Cuándo puedo participar?',
   intro:'Elige la hora de inicio en tu zona horaria y cuántos minutos tienes. Pega la frase en Discord para que el equipo vea el inicio y el final en su hora local.',
   duration:'Minutos disponibles', invalid:'Escribe un número entero entre 1 y 1440.', example:'Probar el próximo sábado a las 14:00',
-  line:(a,b)=>'Tengo tiempo desde '+a+' hasta '+b+'.',copy:'Copiar disponibilidad',
+  line:(a,b)=>'Tengo tiempo desde '+a+' hasta '+b+'.',
   more:'Crear un encabezado para Discord en CopySprig',path:'es/separadores-de-texto/#example-sketch'
  },
  pt:{
   show:'Compartilhar minha disponibilidade', back:'Criar um convite', heading:'Quando posso participar?',
   intro:'Escolha a hora de início no seu fuso e quantos minutos você tem. Cole a frase no Discord para a equipe ver o início e o fim no horário local de cada pessoa.',
   duration:'Minutos disponíveis', invalid:'Digite um número inteiro entre 1 e 1440.', example:'Testar o próximo sábado às 14h',
-  line:(a,b)=>'Tenho tempo de '+a+' até '+b+'.',copy:'Copiar disponibilidade',
+  line:(a,b)=>'Tenho tempo de '+a+' até '+b+'.',
   more:'Criar um título para o Discord no CopySprig',path:'pt/divisores-de-texto/#example-sketch'
  }
 };
 const previewWords={
- en:['Preview in','My time zone','Choose a start time to preview the message.','The copied text includes <t:…> tags. Paste it into a regular Discord message to show each guest their local time.','Show text for Discord','Choose a valid time and complete the fields.','Language'],
- es:['Vista previa en','Mi zona horaria','Elige una hora de inicio para ver el mensaje.','El texto incluye etiquetas como <t:…>. Pégalo en un mensaje normal de Discord y cada persona verá su hora local.','Ver texto para Discord','Elige una hora válida y completa los campos.','Idioma'],
- pt:['Prévia em','Meu fuso horário','Escolha a hora de início para ver a mensagem.','O texto inclui códigos como <t:…>. Cole em uma mensagem normal do Discord para cada pessoa ver o horário no próprio fuso.','Ver texto para o Discord','Escolha um horário válido e preencha os campos.','Idioma']
+ en:["Preview in", "My time zone", "Choose a start time to preview the message.", "Choose a valid time and complete the fields.", "Language"],
+ es:["Vista previa en", "Mi zona horaria", "Elige una hora de inicio para ver el mensaje.", "Elige una hora válida y completa los campos.", "Idioma"],
+ pt:["Prévia em", "Meu fuso horário", "Escolha a hora de início para ver a mensagem.", "Escolha um horário válido e preencha os campos.", "Idioma"]
 };
-let activeTime=null;
+const formats={
+ en:['Copy for Discord','Copy as plain text','Discord turns <t:…> codes into each reader’s local time. Plain text keeps the preview time zone for everyone.','Show both messages','Plain text','Copied for Discord','Plain text copied'],
+ es:['Copiar para Discord','Copiar como texto','Discord convierte los códigos <t:…> a la hora local de cada persona. El texto sin formato conserva la zona horaria de la vista previa.','Ver ambos mensajes','Texto sin formato','Mensaje para Discord copiado','Texto sin formato copiado'],
+ pt:['Copiar para o Discord','Copiar como texto','O Discord converte os códigos <t:…> para o horário local de cada pessoa. O texto simples mantém o fuso da prévia para todos.','Ver as duas mensagens','Texto simples','Mensagem para o Discord copiada','Texto simples copiado']
+};
+let activeTime=null,copyVersion=0;
 function relative(start,now,locale){
  const diff=(start-now)/1000;
  const [unit,scale]=Math.abs(diff)>=86400?['day',86400]:Math.abs(diff)>=3600?['hour',3600]:Math.abs(diff)>=60?['minute',60]:['second',1];
@@ -166,25 +180,34 @@ function tick(){
  $('left').textContent=relative(activeTime,Date.now(),document.documentElement.lang);
 }
 function preview(){
+ copyVersion++;
  if(activeTime===null)return;
+ $('status').textContent='';
  const locale=document.documentElement.lang;
- const fmt=new Intl.DateTimeFormat(locale,{timeZone:$('camera').value||undefined,weekday:'long',month:'long',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
+ const timeZone=$('camera').value||Intl.DateTimeFormat().resolvedOptions().timeZone;
+ const fmt=new Intl.DateTimeFormat(locale,{timeZone,weekday:'long',month:'long',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'longOffset'});
+ const place=timeZone.includes('/')?timeZone.split('/').pop().replaceAll('_',' '):'';
+ const stamp=t=>fmt.format(t)+(place?' ('+place+')':'');
  $('teamLine').hidden=!team;$('eventLines').hidden=team;
  if(team){
   const end=activeTime+Number($('minutes').value)*60000;
-  $('teamLine').textContent=labels.line(fmt.format(activeTime),fmt.format(end));
+  $('readable').value=$('teamLine').textContent=labels.line(stamp(activeTime),stamp(end));
  }else{
   $('head').textContent='✧ '+$('title').value.trim()+' ✧';
-  $('stamp').textContent=fmt.format(activeTime);
+  $('stamp').textContent=stamp(activeTime);
+  $('readable').value=eventMessage($('stamp').textContent);
   $('stamp').dateTime=new Date(activeTime).toISOString();
   $('memo').textContent='✦ '+$('note').value.trim();
   tick();
  }
 }
+function eventMessage(time){
+ return ['✧ '+$('title').value.trim()+' ✧','─ ⋆ ✦ ⋆ ─',time,'✦ '+$('note').value.trim(),'⋆ ˚ ✧ ˚ ⋆'].join('\n');
+}
 function ready(d){
  activeTime=+d;
  $('waiting').hidden=true;$('raw').hidden=false;$('ticket').hidden=false;
- $('copy').disabled=false;
+ $('copy').disabled=$('plain').disabled=false;
  preview();
 }
 
@@ -201,28 +224,30 @@ function change(){
  document.querySelector('label[for="minutes"]').textContent=labels.duration;
  $('example').textContent=labels.example;
  const ui=previewWords[lang];
- $('lang').setAttribute('aria-label',ui[6]);
+ $('lang').setAttribute('aria-label',ui[4]);
  $('see').textContent=ui[0];$('here').textContent=ui[1];
- $('help').textContent=ui[3];$('toggle').textContent=ui[4];
+ const [discord,plain,help,toggle,label]=formats[lang];
+ $('help').textContent=help;$('toggle').textContent=toggle;$('plainLabel').textContent=label;
  for(const [id,i] of [['title',5],['note',6]])if(!old||$(id).value===old[i])$(id).value=w[i];
  $('intro').textContent=team?labels.intro:w[0];
- $('copy').textContent=team?labels.copy:w[7];
- $('more').textContent=team?labels.more:w[10];
- $('more').href='https://copysprig.com/'+(team?labels.path:w[11]+'/#example-sketch');
+ $('copy').textContent=discord;$('plain').textContent=plain;
+ $('more').textContent=team?labels.more:w[8];
+ $('more').href='https://copysprig.com/'+(team?labels.path:w[9]+'/#example-sketch');
  render();
 }
 function localMinute(d){return new Date(+d-d.getTimezoneOffset()*60000).toISOString().slice(0,16)}
 function render(){
  const v=$('when').value,d=new Date(v),t=d.getTime()/1000;
  const a=$('title').value.trim(),b=$('note').value.trim();
- $('status').textContent='';$('out').value='';$('copy').disabled=true;
+ copyVersion++;
+ $('status').textContent='';$('out').value=$('readable').value='';$('copy').disabled=$('plain').disabled=true;
  $('zone').textContent=Intl.DateTimeFormat().resolvedOptions().timeZone;
  $('example').hidden=!!v;
  activeTime=null;
  $('ticket').hidden=true;$('raw').hidden=true;$('waiting').hidden=false;
- $('waiting').textContent=previewWords[$('lang').value][v?5:2];
+ $('waiting').textContent=previewWords[$('lang').value][v?3:2];
  if(!v)return;
- if(!$('when').validity.valid||!Number.isSafeInteger(t)||t<0||localMinute(d)!==v){$('status').textContent=w[12];return}
+ if(!$('when').validity.valid||!Number.isSafeInteger(t)||t<0||localMinute(d)!==v){$('status').textContent=w[10];return}
  const show=date=>date.toLocaleString(document.documentElement.lang,{hour:'numeric',minute:'2-digit',timeZoneName:'short'});
  $('zone').textContent+=' · '+show(d);
  if(team){
@@ -234,8 +259,8 @@ function render(){
   ready(d);
   return;
  }
- if(!a||!b||/@|[\r\n]/.test(a+b)){$('status').textContent=w[13];return}
- $('out').value=['✧ '+a+' ✧','─ ⋆ ✦ ⋆ ─','<t:'+t+':F> · <t:'+t+':R>','✦ '+b,'⋆ ˚ ✧ ˚ ⋆'].join('\n');ready(d);
+ if(!a||!b||/@|[\r\n]/.test(a+b)){$('status').textContent=w[11];return}
+ $('out').value=eventMessage('<t:'+t+':F> · <t:'+t+':R>');ready(d);
 }
 window.addEventListener('hashchange',change);
 $('example').onclick=()=>{
@@ -243,12 +268,20 @@ $('example').onclick=()=>{
  $('when').value=localMinute(d);render();$('when').focus();
 };
 $('lang').onchange=change;document.querySelectorAll('input').forEach(el=>el.oninput=render);
-$('copy').onclick=async()=>{
- const text=$('out').value;
- if(!text||$('copy').disabled)return;
- try{await navigator.clipboard.writeText(text);if(text===$('out').value)$('status').textContent=w[8]}
- catch{if(text===$('out').value){$('raw').open=true;$('out').focus();$('out').select();$('status').textContent=w[9]}}
-};
+async function copyMessage(field,success){
+ const text=field.value;
+ if(!text||activeTime===null)return;
+ const version=++copyVersion;
+ try{
+  await navigator.clipboard.writeText(text);
+  if(version===copyVersion)$('status').textContent=formats[$('lang').value][success];
+ }catch{
+  if(version!==copyVersion)return;
+  $('raw').open=true;field.focus();field.select();$('status').textContent=w[7];
+ }
+}
+$('copy').onclick=()=>copyMessage($('out'),5);
+$('plain').onclick=()=>copyMessage($('readable'),6);
 $('camera').onchange=preview;
 setInterval(tick,1000);
 change();
