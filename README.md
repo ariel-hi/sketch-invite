@@ -2,6 +2,8 @@
 
 2 pm in Los Angeles on January 16, 2027 is already January 17 in Tokyo. I’m Ariel from CopySprig. I built Sketch Invite so a host can share one invitation across time zones.
 
+[![One stream on two clocks. Saturday, January 16, 2027 at 2 pm in Los Angeles is Sunday, January 17 at 7 am in Tokyo.](./sketch-invite.png)](https://ariel-hi.github.io/sketch-invite/)
+
 ## Use the form
 
 [Open Sketch Invite](https://ariel-hi.github.io/sketch-invite/) or [download the standalone HTML file](https://github.com/ariel-hi/sketch-invite/releases/latest/download/sketch-invite.html) and open it offline. Choose English, Spanish or Brazilian Portuguese, set the time on your device’s local clock and edit the title and reminder. Check the displayed time zone before copying. Nothing is sent to Discord. The form keeps your inputs in the page and makes no network requests while you edit.
