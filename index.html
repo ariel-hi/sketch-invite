@@ -2,39 +2,112 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sketch Invite | CopySprig</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f8f5eb;color:#123e36;font:17px/1.45 system-ui,sans-serif}
-main{width:min(94%,680px);margin:4vh auto;padding:clamp(12px,4vw,34px)}
-small{font-weight:700;letter-spacing:.1em;color:#39645a}h1{font:600 clamp(32px,7vw,54px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:.45em 0}
-label{display:block;font-weight:600;margin-top:14px}input,select,textarea,button{border:1px solid #82988a;font:inherit;color:inherit;padding:11px;border-radius:10px;background:#fffef8;width:100%;min-width:0}
-textarea{background:#162e30;color:#fffceb;line-height:1.5;padding:16px;resize:vertical}button{background:#186246;color:white;font-weight:700;cursor:pointer;border:none;margin:6px 0}button:disabled{opacity:.6}a{color:#135943}footer{margin-top:18px}#zone{font-size:15px;overflow-wrap:anywhere}#status{display:block;min-height:1.6em}
-@media(max-width:400px){textarea{font-size:15px;padding:10px}input{max-width:100%;appearance:none}}
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5eb;color:#123e36;font:16px/1.5 system-ui,sans-serif}
+main{width:min(92%,1040px);margin:auto;padding:clamp(18px,6vh,70px) 0}
+header,nav{display:flex;align-items:center;justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+header{padding-bottom:14px;border-bottom:1px solid #bfcbbf}
+small{font-weight:750;font-size:13px;letter-spacing:.09em}
+i{color:#926315;font-size:21px;font-style:normal;vertical-align:middle}
+h1{font:500 clamp(36px,5vw,56px)/1.08 Georgia,serif;letter-spacing:-.044em;margin:0}
+nav{margin:28px 0 10px}
+#intro{max-width:68ch;margin:0 0 24px;font-size:17px;color:#33564c}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(26px,5vw,70px);align-items:start}
+label{display:block;font-weight:650;margin:0 0 6px}
+input,select,textarea,button{border:1px solid #779087;font:inherit;color:inherit;padding:11px 12px;border-radius:10px;background:#fffef9;width:100%;min-width:0;max-width:100%}
+select,button,summary{cursor:pointer}
+header select{width:auto;padding:9px}
+button{background:#176047;color:white;font-weight:700;border:none}
+button:disabled{background:#56746b;cursor:default}
+a,summary{color:#12583e;text-underline-offset:4px;font-weight:600}
+a:hover,summary:hover{color:#774712}
+#switch,summary{display:inline-flex;align-items:center;min-height:44px}
+#details label,#slot label{margin-top:17px}
+#example{background:transparent;color:#12583e;padding:8px 0;text-align:left;font-size:15px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+#zone{color:#47645b;margin:7px 0 0;font-size:14px;overflow-wrap:anywhere}
+.preview{min-width:0;border-radius:20px;background:#e7ecdf;border:1px solid #c3d1bd;padding:clamp(14px,2.4vw,24px)}
+#camera{margin-bottom:14px}
+#ticket,#waiting{border-radius:13px;padding:clamp(14px,2vw,20px);background:#153733;color:#fffdf4;font-size:17px;line-height:1.65;overflow-wrap:anywhere}
+#waiting{margin:0;display:grid;place-items:center;text-align:center;min-height:128px}
+#head{font-weight:700;font-size:1.12em}
+#eventLines>div{color:#f2d38c;line-height:1.45}
+#eventLines p{margin:8px 0}
+#ticket time,#left{background:#305952;padding:2px 5px;border-radius:5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+#left{color:#ffdf96}
+#help,#status{font-size:15px;line-height:1.4}
+#help{margin:13px 0}
+#status{display:block;font-weight:600;overflow-wrap:anywhere}
+#status:not(:empty){margin-top:9px}
+#raw{margin-top:4px}
+summary{display:list-item;padding:10px 0;font-size:15px}
+textarea{display:block;line-height:1.5;resize:vertical}
+footer{padding:20px 0}
 [hidden]{display:none!important}
-#switch{display:inline-block;margin-top:8px;padding:8px 0;font-weight:650}
-#example{background:none;border:1px solid #82988a;color:#135943;width:auto;padding:7px 12px;font-size:15px}
-#zone{padding-left:12px;border-left:3px solid #b68a37}
 :focus-visible{outline:3px solid #175bca;outline-offset:3px}
+@media(max-width:760px){
+ main{max-width:520px}.grid{grid-template-columns:minmax(0,1fr);gap:22px}
+ nav{margin-top:18px;gap:0}#intro{margin:0 0 15px;font-size:16px}
+ header{gap:6px}small{font-size:11px;letter-spacing:.04em}header select{max-width:49%;padding:8px 3px;min-height:44px}
+}
+@media(max-width:400px){input{appearance:none}#ticket{font-size:16px}small{letter-spacing:0}}
 </style>
 <main>
-<small>COPYSPRIG　✧　DISCORD</small>
-<h1>Sketch Invite</h1>
-<select aria-label="Language" id="lang"><option value="en">English</option><option value="es">Español</option><option value="pt">Português (Brasil)</option></select>
-<a id="switch" href="#team"></a>
+<header><small>COPYSPRIG <i aria-hidden="true">✧</i> DISCORD</small>
+<select aria-label="Language" id="lang"><option value="en">English</option><option value="es">Español</option><option value="pt">Português (Brasil)</option></select></header>
+<nav><h1>Sketch Invite</h1><a id="switch" href="#team"></a></nav>
 <p id="intro"></p>
-<label for="when"></label><input id="when" type="datetime-local" required>
-<section id="slot" hidden>
+<div class="grid">
+<div>
+<label for="when"></label><input id="when" type="datetime-local" required aria-describedby="zone">
+<p id="zone"></p>
 <button type="button" id="example"></button>
+<div id="slot" hidden>
 <label for="minutes"></label>
 <input id="minutes" type="number" value="120" required min="1" max="1440" step="1">
-</section>
-<p id="zone" aria-live="polite"></p>
+</div>
 <div id="details">
 <label for="title"></label><input id="title" maxlength="80">
 <label for="note"></label><input id="note" maxlength="180">
 </div>
+</div>
+<div class="preview">
+<label id="see" for="camera"></label>
+<select id="camera">
+<option id="here" value=""></option>
+<option value="UTC">UTC</option>
+<option value="America/Los_Angeles">Los Angeles</option>
+<option value="America/New_York">New York</option>
+<option value="America/Mexico_City">Ciudad de México</option>
+<option value="America/Sao_Paulo">São Paulo</option>
+<option value="Europe/London">London</option>
+<option value="Europe/Madrid">Madrid</option>
+<option value="Asia/Kolkata">Kolkata</option>
+<option value="Asia/Tokyo">Tokyo</option>
+<option value="Australia/Sydney">Sydney</option>
+</select>
+<p id="waiting"></p>
+<div id="ticket" role="group" aria-labelledby="see" hidden>
+<div id="eventLines">
+<strong id="head" dir="auto"></strong>
+<div>─ ⋆ ✦ ⋆ ─</div>
+<p><time id="stamp"></time> · <span id="left"></span></p>
+<span id="memo" dir="auto"></span>
+<div>⋆ ˚ ✧ ˚ ⋆</div>
+</div>
+<div id="teamLine"></div>
+</div>
+<p id="help"></p>
+<button id="copy" aria-describedby="help" disabled></button>
+<output id="status" role="status"></output>
+<details id="raw" hidden>
+<summary id="toggle"></summary>
 <label for="out"></label><textarea id="out" readonly rows="6" dir="auto"></textarea>
-<button id="copy" disabled></button><output id="status" role="status"></output>
+</details>
+</div>
+</div>
 <footer><a id="more" href="https://copysprig.com/dividers/#example-sketch"></a></footer>
 </main>
+
 <script>
 const $=id=>document.getElementById(id);
 const words={
@@ -65,6 +138,44 @@ const teamWords={
   more:'Criar um título para o Discord no CopySprig',path:'pt/divisores-de-texto/#example-sketch'
  }
 };
+const previewWords={
+ en:['Preview in','My time zone','Choose a start time to preview the message.','The copied text includes <t:…> tags. Paste it into a regular Discord message to show each guest their local time.','Show text for Discord','Choose a valid time and complete the fields.','Language'],
+ es:['Vista previa en','Mi zona horaria','Elige una hora de inicio para ver el mensaje.','El texto incluye etiquetas como <t:…>. Pégalo en un mensaje normal de Discord y cada persona verá su hora local.','Ver texto para Discord','Elige una hora válida y completa los campos.','Idioma'],
+ pt:['Prévia em','Meu fuso horário','Escolha a hora de início para ver a mensagem.','O texto inclui códigos como <t:…>. Cole em uma mensagem normal do Discord para cada pessoa ver o horário no próprio fuso.','Ver texto para o Discord','Escolha um horário válido e preencha os campos.','Idioma']
+};
+let activeTime=null;
+function relative(start,now,locale){
+ const diff=(start-now)/1000;
+ const [unit,scale]=Math.abs(diff)>=86400?['day',86400]:Math.abs(diff)>=3600?['hour',3600]:Math.abs(diff)>=60?['minute',60]:['second',1];
+ return new Intl.RelativeTimeFormat(locale,{numeric:Math.abs(diff)<.5?'auto':'always'}).format(Math.sign(diff)*Math.round(Math.abs(diff)/scale),unit);
+}
+function tick(){
+ if(activeTime===null||team)return;
+ $('left').textContent=relative(activeTime,Date.now(),document.documentElement.lang);
+}
+function preview(){
+ if(activeTime===null)return;
+ const locale=document.documentElement.lang;
+ const fmt=new Intl.DateTimeFormat(locale,{timeZone:$('camera').value||undefined,weekday:'long',month:'long',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
+ $('teamLine').hidden=!team;$('eventLines').hidden=team;
+ if(team){
+  const end=activeTime+Number($('minutes').value)*60000;
+  $('teamLine').textContent=labels.line(fmt.format(activeTime),fmt.format(end));
+ }else{
+  $('head').textContent='✧ '+$('title').value.trim()+' ✧';
+  $('stamp').textContent=fmt.format(activeTime);
+  $('stamp').dateTime=new Date(activeTime).toISOString();
+  $('memo').textContent='✦ '+$('note').value.trim();
+  tick();
+ }
+}
+function ready(d){
+ activeTime=+d;
+ $('waiting').hidden=true;$('raw').hidden=false;$('ticket').hidden=false;
+ $('copy').disabled=false;
+ preview();
+}
+
 let w,labels,team;
 function change(){
  const lang=$('lang').value,old=w;w=words[lang];document.documentElement.lang=lang==='pt'?'pt-BR':lang;
@@ -77,6 +188,10 @@ function change(){
   document.querySelector('label[for="'+id+'"]').textContent=w[i];
  document.querySelector('label[for="minutes"]').textContent=labels.duration;
  $('example').textContent=labels.example;
+ const ui=previewWords[lang];
+ $('lang').setAttribute('aria-label',ui[6]);
+ $('see').textContent=ui[0];$('here').textContent=ui[1];
+ $('help').textContent=ui[3];$('toggle').textContent=ui[4];
  for(const [id,i] of [['title',5],['note',6]])if(!old||$(id).value===old[i])$(id).value=w[i];
  $('intro').textContent=team?labels.intro:w[0];
  $('copy').textContent=team?labels.copy:w[7];
@@ -91,21 +206,24 @@ function render(){
  $('status').textContent='';$('out').value='';$('copy').disabled=true;
  $('zone').textContent=Intl.DateTimeFormat().resolvedOptions().timeZone;
  $('example').hidden=!!v;
+ activeTime=null;
+ $('ticket').hidden=true;$('raw').hidden=true;$('waiting').hidden=false;
+ $('waiting').textContent=previewWords[$('lang').value][v?5:2];
  if(!v)return;
  if(!$('when').validity.valid||!Number.isSafeInteger(t)||t<0||localMinute(d)!==v){$('status').textContent=w[12];return}
- const show=date=>date.toLocaleString(document.documentElement.lang,{dateStyle:'medium',timeStyle:'long'});
+ const show=date=>date.toLocaleString(document.documentElement.lang,{hour:'numeric',minute:'2-digit',timeZoneName:'short'});
  $('zone').textContent+=' · '+show(d);
  if(team){
   const m=Number($('minutes').value);
   if(!$('minutes').validity.valid||!Number.isInteger(m)||m<1||m>1440){$('status').textContent=labels.invalid;return}
   const end=t+60*m;
-  $('zone').textContent+=' → '+show(new Date(1000*end));
+  $('zone').textContent+=' → '+new Date(1000*end).toLocaleString(document.documentElement.lang,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
   $('out').value=labels.line('<t:'+t+':F>','<t:'+end+':F>');
-  $('copy').disabled=false;
+  ready(d);
   return;
  }
  if(!a||!b||/@|[\r\n]/.test(a+b)){$('status').textContent=w[13];return}
- $('out').value=['✧ '+a+' ✧','─ ⋆ ✦ ⋆ ─','<t:'+t+':F> · <t:'+t+':R>','✦ '+b,'⋆ ˚ ✧ ˚ ⋆'].join('\n');$('copy').disabled=false;
+ $('out').value=['✧ '+a+' ✧','─ ⋆ ✦ ⋆ ─','<t:'+t+':F> · <t:'+t+':R>','✦ '+b,'⋆ ˚ ✧ ˚ ⋆'].join('\n');ready(d);
 }
 window.addEventListener('hashchange',change);
 $('example').onclick=()=>{
@@ -117,7 +235,9 @@ $('copy').onclick=async()=>{
  const text=$('out').value;
  if(!text||$('copy').disabled)return;
  try{await navigator.clipboard.writeText(text);if(text===$('out').value)$('status').textContent=w[8]}
- catch{if(text===$('out').value){$('out').select();$('status').textContent=w[9]}}
+ catch{if(text===$('out').value){$('raw').open=true;$('out').focus();$('out').select();$('status').textContent=w[9]}}
 };
+$('camera').onchange=preview;
+setInterval(tick,1000);
 change();
 </script></html>
